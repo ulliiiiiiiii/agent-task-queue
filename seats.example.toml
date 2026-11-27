@@ -1,0 +1,19 @@
+# Copy to ~/.config/agent-task-queue/seats.toml (or point TASKQ_CONFIG at it).
+data_dir = "~/.local/share/agent-task-queue"
+
+[settings]
+limit = 90            # a seat at or above this usage (percent) gets no new task
+quiet_seconds = 20    # after a delivery the seat counts as busy until it reports
+nudge_minutes = 15    # remind a seat that has been quiet this long on an open task
+command = "taskq"     # how the agents call this tool; it appears in the messages they get
+# tmux_socket = "~/.tmux-agents.sock"   # if the agents run on another tmux server
+
+[seats.alpha]
+tmux = "agents:alpha"          # tmux target: session:window or session:window.pane
+projects = ["web"]
+limit_command = "cat ~/.cache/alpha-usage"   # prints the seat's usage in percent; runs without a shell; leave out for no limit
+# allow_shell = true   # only for scripted stand-in agents that run in a plain shell
+
+[seats.beta]
+tmux = "agents:beta"
+projects = ["api", "infra"]

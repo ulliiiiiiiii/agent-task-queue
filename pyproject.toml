@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-task-queue"
+version = "0.1.0"
+description = "A task queue for several coding agents in tmux: Markdown tasks, seats with usage limits, delivery, nudges."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "ulliiiiiiiii" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+taskq = "agent_task_queue:main"
+
+[project.urls]
+Homepage = "https://github.com/ulliiiiiiiii/agent-task-queue"
+
+[tool.setuptools]
+py-modules = ["agent_task_queue"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
