@@ -8,6 +8,8 @@ state lives in Markdown and JSON files that people and agents read and change wi
 Python 3.11 or newer, no dependencies besides tmux.
 
 ```sh
+pipx install git+https://github.com/ulliiiiiiiii/agent-task-queue
+# first copy seats.example.toml to ~/.config/agent-task-queue/seats.toml and set your tmux panes in it
 taskq new "Add a dark mode" --project web --body "The toggle goes into the settings page." --goal "tests pass"
 taskq dispatch        # one round; run it every few seconds from a timer or `watch -n 5 taskq dispatch`
 taskq list            # open tasks with their status and seat
